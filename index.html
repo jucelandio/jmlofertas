@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JML Ofertas · Achou, gostou, economizou!</title>
-<meta name="description" content="Achadinhos conferidos da Shopee e do Mercado Livre. Entre nos canais da JML Ofertas.">
+<meta name="description" content="Achadinhos conferidos da Shopee e do Mercado Livre. Veja as últimas ofertas com foto e link.">
 <meta property="og:title" content="JML Ofertas">
 <meta property="og:description" content="Achou, gostou, economizou! Achadinhos conferidos da Shopee e do Mercado Livre.">
 <meta property="og:image" content="https://jucelandio.github.io/jmlofertas/logo.png">
@@ -19,7 +19,7 @@
   h1 { font-size: 28px; font-weight: 800; margin-top: 16px; letter-spacing: -.01em; }
   .slogan { font-size: 17px; font-weight: 700; color: var(--verde); margin-top: 4px; }
   .sub { font-size: 15px; margin-top: 10px; line-height: 1.45; color: #2c5b4b; }
-  .links { margin-top: 26px; display: flex; flex-direction: column; gap: 12px; }
+  .links { margin-top: 12px; display: flex; flex-direction: column; gap: 12px; }
   .links a { display: flex; align-items: center; gap: 12px; padding: 15px 18px; border-radius: 16px; text-decoration: none;
              font-weight: 700; font-size: 16px; color: #fff; background: var(--noite); box-shadow: 0 3px 10px rgba(10,61,46,.15);
              transition: transform .12s ease; }
@@ -28,6 +28,17 @@
   .links .ico { font-size: 22px; width: 28px; text-align: center; }
   .links .txt { flex: 1; text-align: left; }
   .links .txt small { display: block; font-weight: 500; font-size: 13px; opacity: .85; margin-top: 2px; }
+  h2 { font-size: 19px; font-weight: 800; margin-top: 28px; text-align: left; }
+  .ofertas { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: left; }
+  .oferta { display: flex; flex-direction: column; background: #fff; border-radius: 16px; overflow: hidden; text-decoration: none;
+            color: var(--noite); box-shadow: 0 3px 10px rgba(10,61,46,.12); }
+  .oferta:focus-visible { outline: 3px solid var(--rosa); outline-offset: 2px; }
+  .oferta img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; display: block; }
+  .oferta .corpo { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px 12px; flex: 1; }
+  .oferta .nome { font-size: 14px; font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .oferta .preco { font-size: 18px; font-weight: 800; color: #0B7D4F; }
+  .oferta .preco small { display: block; font-size: 11px; font-weight: 500; color: #4f7a6a; }
+  .oferta .botao { margin-top: auto; background: #0B7D4F; color: #fff; border-radius: 10px; padding: 10px 6px; text-align: center; font-size: 13px; font-weight: 700; }
   .aviso { margin-top: 28px; font-size: 13px; line-height: 1.5; color: #2c5b4b; background: #fff; border-radius: 14px; padding: 14px 16px;
            border-left: 4px solid var(--rosa); text-align: left; }
   footer { margin-top: 22px; font-size: 12px; color: #4f7a6a; }
@@ -38,7 +49,14 @@
   <img class="logo" src="logo.png" alt="Logo da JML Ofertas: etiqueta verde com JML">
   <h1>JML Ofertas</h1>
   <p class="slogan">Achou, gostou, economizou!</p>
-  <p class="sub">Achadinhos conferidos da Shopee e do Mercado Livre, todo dia. Escolha onde quer receber:</p>
+  <p class="sub">Achadinhos da Shopee e do Mercado Livre, todo dia.</p>
+
+  <section id="vitrine" hidden>
+    <h2>Viu no Instagram? Está aqui 👇</h2>
+    <div class="ofertas" id="ofertas"></div>
+  </section>
+
+  <h2>Receba as próximas ofertas</h2>
 
   <nav class="links" aria-label="Canais da JML Ofertas">
     <a class="destaque" href="https://t.me/jmlofertas"><span class="ico">✈️</span><span class="txt">Canal no Telegram<small>Todas as ofertas com link</small></span></a>
@@ -47,9 +65,43 @@
     <a href="https://www.instagram.com/jmlofertas/"><span class="ico">📸</span><span class="txt">Instagram @jmlofertas</span></a>
   </nav>
 
-  <p class="aviso"><strong>#achadinho com link de afiliado.</strong> Os posts da JML Ofertas usam links de afiliado da Shopee e do Mercado Livre: você paga o mesmo preço e a JML Ofertas pode ganhar uma comissão. Os preços mudam, então confira o preço e as condições atualizadas na plataforma antes de comprar.</p>
+  <p class="aviso"><strong>#publi #achadinho com link de afiliado.</strong> Os posts da JML Ofertas usam links de afiliado da Shopee e do Mercado Livre: você paga o mesmo preço e a JML Ofertas pode ganhar uma comissão. Os preços mudam, então confira o preço e as condições atualizadas na plataforma antes de comprar.</p>
 
   <footer>JML Ofertas · não somos a Shopee nem o Mercado Livre</footer>
 </main>
+<script>
+// As ofertas vêm de ofertas.json, que o robô da JML atualiza a cada post publicado.
+(function () {
+  var LOJAS = { "Shopee": ["Comprar na Shopee", /^https:\/\/(s\.)?shopee\.com\.br\//],
+                "Mercado Livre": ["Ver preço no Mercado Livre", /^https:\/\/(meli\.la|mercadolivre\.com)\//] };
+  function el(tag, classe, texto) {
+    var e = document.createElement(tag);
+    if (classe) e.className = classe;
+    if (texto) e.textContent = texto;
+    return e;
+  }
+  fetch("ofertas.json?" + Math.floor(Date.now() / 60000)).then(function (r) { return r.ok ? r.json() : { ofertas: [] }; }).then(function (d) {
+    var lista = document.getElementById("ofertas");
+    (d.ofertas || []).forEach(function (o) {
+      var loja = LOJAS[o.loja];
+      if (!loja || !loja[1].test(o.link) || !/^https:\/\//.test(o.foto)) return;
+      var a = el("a", "oferta"), corpo = el("span", "corpo"), img = el("img");
+      a.href = o.link; a.target = "_blank"; a.rel = "sponsored noopener";
+      img.src = o.foto; img.alt = ""; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
+      img.onerror = function () { img.onerror = null; img.src = "logo.png"; };
+      corpo.appendChild(el("span", "nome", o.nome));
+      var em = new Date(o.preco_em);
+      if (o.preco && Date.now() - em < 3 * 864e5) {  // preço velho não aparece: a pessoa vê o de hoje na loja
+        var p = el("span", "preco", o.preco);
+        p.appendChild(el("small", "", "visto em " + em.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "America/Sao_Paulo" }) + ", pode mudar"));
+        corpo.appendChild(p);
+      }
+      corpo.appendChild(el("span", "botao", loja[0]));
+      a.appendChild(img); a.appendChild(corpo); lista.appendChild(a);
+    });
+    if (lista.children.length) document.getElementById("vitrine").hidden = false;
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>
