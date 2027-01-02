@@ -20,14 +20,19 @@
   .slogan { font-size: 17px; font-weight: 700; color: var(--verde); margin-top: 4px; }
   .sub { font-size: 15px; margin-top: 10px; line-height: 1.45; color: #2c5b4b; }
   .links { margin-top: 12px; display: flex; flex-direction: column; gap: 12px; }
-  .links a { display: flex; align-items: center; gap: 12px; padding: 15px 18px; border-radius: 16px; text-decoration: none;
-             font-weight: 700; font-size: 16px; color: #fff; background: var(--noite); box-shadow: 0 3px 10px rgba(10,61,46,.15);
+  .links a { display: flex; align-items: center; gap: 12px; padding: 13px 18px; border-radius: 16px; text-decoration: none;
+             font-weight: 600; font-size: 15px; color: var(--noite); background: #fff; box-shadow: 0 3px 10px rgba(10,61,46,.10);
              transition: transform .12s ease; }
   .links a:hover, .links a:focus-visible { transform: translateY(-2px); }
-  .links a.destaque { background: var(--verde); }
+  .links a:focus-visible { outline: 3px solid var(--rosa); outline-offset: 2px; }
   .links .ico { font-size: 22px; width: 28px; text-align: center; }
   .links .txt { flex: 1; text-align: left; }
-  .links .txt small { display: block; font-weight: 500; font-size: 13px; opacity: .85; margin-top: 2px; }
+  .convite { margin-top: 18px; background: var(--noite); color: #fff; border-radius: 20px; padding: 18px; }
+  .convite h2 { margin-top: 0; text-align: center; font-size: 18px; line-height: 1.25; }
+  .convite p { font-size: 14px; line-height: 1.4; margin-top: 6px; color: #D6EFE4; }
+  .convite a { display: block; margin-top: 14px; padding: 15px 12px; border-radius: 14px; background: #7FE0B4; color: var(--noite);
+               text-decoration: none; font-size: 17px; font-weight: 800; }
+  .convite a:focus-visible { outline: 3px solid var(--rosa); outline-offset: 3px; }
   h2 { font-size: 19px; font-weight: 800; margin-top: 28px; text-align: left; }
   .ofertas { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: left; }
   .oferta { display: flex; flex-direction: column; background: #fff; border-radius: 16px; overflow: hidden; text-decoration: none;
@@ -51,16 +56,21 @@
   <p class="slogan">Achou, gostou, economizou!</p>
   <p class="sub">Achadinhos da Shopee e do Mercado Livre, todo dia.</p>
 
+  <section class="convite" aria-labelledby="convite-titulo">
+    <h2 id="convite-titulo">Achadinhos da Shopee no seu WhatsApp</h2>
+    <p>Receba ofertas com foto e link para ver na loja.</p>
+    <a href="grupo.html">Entrar no grupo grátis</a>
+  </section>
+
   <section id="vitrine" hidden>
     <h2>Viu no Instagram? Está aqui 👇</h2>
     <div class="ofertas" id="ofertas"></div>
   </section>
 
-  <h2>Receba as próximas ofertas</h2>
+  <h2>Outros canais da JML Ofertas</h2>
 
-  <nav class="links" aria-label="Canais da JML Ofertas">
-    <a class="destaque" href="https://t.me/jmlofertas"><span class="ico">✈️</span><span class="txt">Canal no Telegram<small>Todas as ofertas com link</small></span></a>
-    <a class="destaque" href="https://chat.whatsapp.com/JtJGApdtGDc8cYVe4j7dBF"><span class="ico">👥</span><span class="txt">Grupo VIP no WhatsApp<small>Entre grátis, só a JML posta</small></span></a>
+  <nav class="links" aria-label="Outros canais da JML Ofertas">
+    <a href="https://t.me/jmlofertas"><span class="ico">✈️</span><span class="txt">Canal no Telegram</span></a>
     <a href="https://www.facebook.com/profile.php?id=61598109870824"><span class="ico">📘</span><span class="txt">Página no Facebook</span></a>
     <a href="https://www.instagram.com/jmlofertas/"><span class="ico">📸</span><span class="txt">Instagram @jmlofertas</span></a>
   </nav>
